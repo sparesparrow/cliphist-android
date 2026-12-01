@@ -116,7 +116,7 @@ const TOOLS: Tool[] = [
   {
     name: "add_to_clipboard",
     description:
-      "Add a new text item to the Android clipboard history. The item will appear in the app and on the device clipboard.",
+      "Add a text item to the ClipHist history on the phone. It appears in the app's list only: the device clipboard is NOT changed, so this cannot be used to paste text.",
     inputSchema: {
       type: "object",
       properties: {
@@ -199,7 +199,7 @@ async function handleAddToClipboard(args: {
   const result = (await apiRequest("/items", "POST", {
     content: args.content,
   })) as { id: string; created: boolean };
-  return `Added to clipboard history. Item ID: ${result.id}`;
+  return `Added to the ClipHist history (the device clipboard is unchanged). Item ID: ${result.id}`;
 }
 
 async function handleGetClipboardStats(): Promise<string> {

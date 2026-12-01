@@ -30,3 +30,7 @@ test-results/
 
 # android-assistant moved to its own repo; this is a local compatibility symlink
 /assistant
+
+# MCP server build output and dependencies
+mcp-server/node_modules/
+mcp-server/dist/
