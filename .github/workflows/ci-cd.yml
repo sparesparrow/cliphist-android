@@ -290,7 +290,12 @@ jobs:
           if [[ "${{ github.ref }}" =~ refs/tags/v([0-9]+\.[0-9]+\.[0-9]+) ]]; then
             VERSION_NAME="${BASH_REMATCH[1]}"
           else
-            LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+            # Base only on real release tags (vX.Y.Z or vX.Y.Z-beta/-rcN). The prerelease tags this
+            # workflow publishes for main builds (vBASE-N-hash) must not become the next base, or the
+            # names compound: v1.0.0-beta-11-9f2383f-1-fc6ffd3-41-9d68960-...
+            LAST_TAG=$(git tag --merged HEAD --sort=-v:refname \
+              | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)[0-9]*)?$' | head -n1)
+            LAST_TAG=${LAST_TAG:-v0.0.0}
             VERSION_BASE=${LAST_TAG#v}
             COMMIT_COUNT=$(git rev-list --count ${LAST_TAG}..HEAD 2>/dev/null || echo $VERSION_CODE)
             COMMIT_HASH=$(git rev-parse --short HEAD)
